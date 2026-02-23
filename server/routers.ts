@@ -21,7 +21,59 @@ export const appRouter = router({
 
   clickup: router({
     getTasks: publicProcedure.query(async () => {
-      const tasks = await fetchAllTasks();
+      const rawTasks = await fetchAllTasks();
+      // Strip unnecessary fields to reduce payload size (5.4MB -> ~1MB)
+      const tasks = rawTasks.map((task: any) => ({
+        id: task.id,
+        custom_id: task.custom_id,
+        name: task.name,
+        text_content: task.text_content,
+        description: task.description,
+        status: task.status ? {
+          status: task.status.status,
+          color: task.status.color,
+          orderindex: task.status.orderindex,
+          type: task.status.type,
+        } : null,
+        orderindex: task.orderindex,
+        date_created: task.date_created,
+        date_updated: task.date_updated,
+        date_closed: task.date_closed,
+        due_date: task.due_date,
+        archived: task.archived,
+        creator: task.creator ? {
+          id: task.creator.id,
+          username: task.creator.username,
+          email: task.creator.email,
+          profilePicture: task.creator.profilePicture,
+        } : null,
+        assignees: (task.assignees || []).map((a: any) => ({
+          id: a.id,
+          username: a.username,
+          email: a.email,
+          color: a.color,
+          initials: a.initials,
+          profilePicture: a.profilePicture,
+        })),
+        url: task.url,
+        priority: task.priority,
+        tags: task.tags,
+        custom_fields: (task.custom_fields || []).map((cf: any) => ({
+          id: cf.id,
+          name: cf.name,
+          type: cf.type,
+          value: cf.type === 'attachment' ? (Array.isArray(cf.value) ? cf.value.map((att: any) => ({
+            id: att.id,
+            title: att.title,
+            url: att.url,
+            url_w_query: att.url_w_query,
+            thumbnail_small: att.thumbnail_small,
+            thumbnail_medium: att.thumbnail_medium,
+            mimetype: att.mimetype,
+            extension: att.extension,
+          })) : cf.value) : cf.value,
+        })),
+      }));
       return { tasks, total: tasks.length, fetchedAt: Date.now() };
     }),
 
