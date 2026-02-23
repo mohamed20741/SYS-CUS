@@ -1,0 +1,47 @@
+# Project TODO
+
+- [x] Backend: ClickUp API integration service (fetch tasks with pagination)
+- [x] Backend: tRPC routes for listing tasks, getting task details, updating status
+- [x] Backend: ClickUp status update endpoint synced back to ClickUp
+- [x] Frontend: Arabic RTL layout with elegant styling
+- [x] Frontend: Status-based Kanban/tab view (طلب جديد, قيد التصنيع, قيد التوصيل, في إنتظار استلام العميل, ملغى)
+- [x] Frontend: Advanced search by order number or any field
+- [x] Frontend: Task detail view with all custom fields (phone, quantity, size, pattern, notes, etc.)
+- [x] Frontend: Status update UI with dropdown/buttons to change task status
+- [x] Frontend: Auto-refresh system for live data
+- [x] Vitest tests for backend API routes
+- [x] Feature: Display pattern/design images (صورة او رسم للتوضيح) from ClickUp attachments in task cards and detail dialog
+- [x] Feature: Upload new design/pattern images from the website and attach them to tasks in ClickUp
+- [x] Backend: Create upload endpoint that sends images to ClickUp task attachments API
+- [x] Frontend: Add upload UI in task detail dialog with drag-and-drop and file picker
+- [x] Vitest tests for the upload feature
+- [x] Feature: Export data to Excel with all task details and custom fields
+- [x] Feature: Export data to PDF with formatted Arabic RTL layout
+- [x] Feature: Export filtered by status (export all or specific status)
+- [x] Backend: Excel generation endpoint using exceljs
+- [x] Backend: PDF generation endpoint with Arabic RTL support
+- [x] Frontend: Export dropdown UI with Excel/PDF options and status filter
+- [x] Vitest tests for export functionality
+- [x] Verify all ClickUp statuses are being fetched (include closed/done tasks) - Now showing 9 statuses: 494 tasks
+- [x] Database: Create status_change_logs table for tracking status transitions
+- [x] Backend: Log every status change with task ID, old status, new status, timestamp, and user info
+- [x] Frontend: Logs page with professional table showing all status changes
+- [x] Frontend: Logs page search/filter by order number, date range, user
+- [x] Frontend: Duplicate Orders detection page showing repeated task names
+- [x] Frontend: Duplicate page shows who created each duplicate and when
+- [x] Navigation: Add sidebar/header navigation for Logs and Duplicates pages
+- [x] Vitest tests for logs and duplicate detection features
+- [x] Bug: Status update validation error - "الحالة غير صالحة" - fixed by adding all 9 statuses to VALID_STATUSES
+- [x] Bug: "An unexpected error occurred" when updating task status - fixed by adding missing status "تم الارسال الى المستودع" (10 statuses total)
+- [x] Bug: Status counts next to tabs don't update after changing a task's status - fixed with optimistic updates
+- [x] Feature: Hide "ملغى" and "مكتمل/complete" statuses from the main view
+- [x] Bug: TypeError Cannot read properties of undefined (reading 'icon') - fixed by adding missing status entry and getStatusConfig fallback
+- [x] Bug: NotFoundError: Failed to execute 'insertBefore' on 'Node' in production build - fixed by removing framer-motion from all pages and using CSS animations instead
+- [x] Bug: Persistent insertBefore DOM error in production when changing task status - fixed by closing Dialog before data update, using invalidateQueries instead of refetch, and adding stable keys to tab content
+- [x] UI: Improve pagination buttons styling on Logs page - added first/last page buttons, gradient active state, ellipsis for many pages, quick jump input
+- [x] Feature: Add date range filter on Logs page - with active filter badges and clear buttons
+- [x] Feature: Add creator name filter on Logs page - dropdown with unique users from database
+- [x] Deploy: Push project to GitHub repo renamed to "Cus-SYS" at https://github.com/mohamed20741/Cus-SYS
+- [x] Fix: Logs page pagination moved to top of page with large clear buttons, blue active state, first/last buttons, quick jump input, and also at bottom
+- [x] Fix: Added date filter and creator filter to Home page with active filter badges and clear buttons
+- [x] UI: Add horizontal scroll bar to Logs table for better mobile/narrow screen support
